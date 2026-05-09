@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourabh - Mechanical Engineer | Manufacturing & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --steel-dark: #1c2833;
+            --steel-blue: #2c3e50;
+            --industrial-orange: #e67e22;
+            --copper: #d68910;
+            --light-metal: #ecf0f1;
+            --concrete: #95a5a6;
+            --text-dark: #2c3e3e;
+            --text-medium: #566573;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--light-metal);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--steel-dark) 0%, var(--steel-blue) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(230, 126, 34, 0.05) 25%, rgba(230, 126, 34, 0.05) 26%, transparent 27%, transparent 74%, rgba(230, 126, 34, 0.05) 75%, rgba(230, 126, 34, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(230, 126, 34, 0.05) 25%, rgba(230, 126, 34, 0.05) 26%, transparent 27%, transparent 74%, rgba(230, 126, 34, 0.05) 75%, rgba(230, 126, 34, 0.05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(230, 126, 34, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(230, 126, 34, 0.2);
+            border: 2px solid var(--industrial-orange);
+            color: var(--industrial-orange);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 700;
+            color: var(--light-metal);
+            margin-bottom: 1rem;
+            line-height: 1;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+            color: var(--industrial-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--concrete);
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .stat-item {
+            text-align: left;
+            border-left: 3px solid var(--industrial-orange);
+            padding-left: 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--industrial-orange);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--concrete);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        .hero-contact {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-metal);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .contact-item:hover {
+            color: var(--industrial-orange);
+            transform: translateX(5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--industrial-orange);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.4s forwards, bounce 2s ease-in-out 2.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            color: var(--industrial-orange);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--steel-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--industrial-orange);
+        }
+
+        /* Technical Skills Grid */
+        .tech-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-skill-card {
+            background: white;
+            padding: 2rem;
+            border-left: 5px solid var(--industrial-orange);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tech-skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--copper);
+            transition: height 0.3s ease;
+        }
+
+        .tech-skill-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.2);
+        }
+
+        .tech-skill-card:hover::before {
+            height: 100%;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-skill-card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: var(--steel-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: var(--text-medium);
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--industrial-orange);
+            font-weight: bold;
+        }
+
+        /* Core Competencies - Highlighted Section */
+        .core-competencies {
+            background: var(--steel-dark);
+            color: var(--light-metal);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .competency-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-left: 3px solid var(--industrial-orange);
+            transition: all 0.3s ease;
+        }
+
+        .competency-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .competency-item h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            color: var(--industrial-orange);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .competency-item p {
+            color: var(--concrete);
+            font-size: 0.9rem;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--industrial-orange);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 8px 30px rgba(230, 126, 34, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .company-info h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: var(--steel-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            color: var(--industrial-orange);
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .job-meta {
+            text-align: right;
+        }
+
+        .job-duration {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        .job-location {
+            color: var(--concrete);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .achievements {
+            list-style: none;
+        }
+
+        .achievements li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        .achievements li::before {
+            content: '⚙';
+            position: absolute;
+            left: 0;
+            color: var(--industrial-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Projects Section */
+        .projects-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--industrial-orange), var(--copper));
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 35px rgba(230, 126, 34, 0.2);
+        }
+
+        .project-image {
+            background: linear-gradient(135deg, var(--steel-dark) 0%, var(--steel-blue) 100%);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(230, 126, 34, 0.1) 10px,
+                    rgba(230, 126, 34, 0.1) 20px
+                );
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            color: var(--steel-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-role {
+            color: var(--industrial-orange);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-duration {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .project-highlights {
+            list-style: none;
+        }
+
+        .project-highlights li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .project-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--industrial-orange);
+            font-weight: bold;
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--industrial-orange), var(--copper));
+        }
+
+        .education-item {
+            margin-bottom: 3rem;
+            position: relative;
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -3.75rem;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            background: var(--industrial-orange);
+            border: 4px solid var(--light-metal);
+            border-radius: 50%;
+        }
+
+        .degree {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--steel-dark);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .field-of-study {
+            font-size: 1.2rem;
+            color: var(--industrial-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .institution {
+            color: var(--text-medium);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-duration {
+            color: var(--concrete);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--steel-dark) 0%, var(--steel-blue) 100%);
+            color: var(--light-metal);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 4rem;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(230, 126, 34, 0.05) 25%, rgba(230, 126, 34, 0.05) 26%, transparent 27%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(230, 126, 34, 0.05) 25%, rgba(230, 126, 34, 0.05) 26%, transparent 27%, transparent);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            color: var(--concrete);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--industrial-orange);
+            color: var(--steel-dark);
+            border: 2px solid var(--industrial-orange);
+        }
+
+        .btn-primary:hover {
+            background: var(--copper);
+            border-color: var(--copper);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-metal);
+            border: 2px solid var(--light-metal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-metal);
+            color: var(--steel-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--steel-dark);
+            color: var(--concrete);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--industrial-orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Certifications Badge */
+        .cert-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .cert-badge {
+            background: rgba(230, 126, 34, 0.1);
+            border: 2px solid var(--industrial-orange);
+            padding: 0.5rem 1.5rem;
+            color: var(--industrial-orange);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .job-meta {
+                text-align: left;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .education-timeline {
+                padding-left: 2rem;
+            }
+
+            .education-item::before {
+                left: -2.75rem;
+            }
+
+            .projects-showcase,
+            .tech-skills-grid,
+            .competencies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Fade-in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚙ Engineering Excellence</div>
+            <h1>SOURABH</h1>
+            <div class="hero-title">Mechanical Engineer</div>
+            <p class="hero-subtitle">Specialized in Manufacturing, Design Engineering & Process Optimization | Lean Six Sigma Green Belt Certified</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Lead Time Reduction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Major Projects Led</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%+</div>
+                    <div class="stat-label">Equipment Uptime</div>
+                </div>
+            </div>
+
+            <div class="hero-contact">
+                <a href="tel:+4917632075649" class="contact-item">
+                    <span>📞</span> +49 176 3207 5649
+                </a>
+                <a href="mailto:sourabhsonu671@gmail.com" class="contact-item">
+                    <span>✉️</span> sourabhsonu671@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/sourabh-r" target="_blank" class="contact-item">
+                    <span>💼</span> LinkedIn
+                </a>
+                <span class="contact-item">
+                    <span>📍</span> Berlin, Germany
+                </span>
+            </div>
+        </div>
+        <div class="scroll-indicator">▼ Explore Portfolio</div>
+    </section>
+
+    <!-- Core Competencies Highlight -->
+    <div class="core-competencies">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <div class="section-label">Core Expertise</div>
+            <h2 class="section-title" style="color: var(--light-metal);">Manufacturing & Engineering Capabilities</h2>
+            <div class="competencies-grid">
+                <div class="competency-item">
+                    <h4>🔧 Manufacturing Processes</h4>
+                    <p>Welding, Machining, Fabrication, Assembly, Quality Control</p>
+                </div>
+                <div class="competency-item">
+                    <h4>📐 CAD & Design</h4>
+                    <p>PTC Creo, CATIA V5, AutoCAD, Parametric Modeling, Engineering Drawings</p>
+                </div>
+                <div class="competency-item">
+                    <h4>⚙️ Production Engineering</h4>
+                    <p>Production Planning, Process Optimization, Preventive Maintenance, Equipment Setup</p>
+                </div>
+                <div class="competency-item">
+                    <h4>📊 Process Excellence</h4>
+                    <p>Lean Six Sigma, Root Cause Analysis, SPC, Capability Studies, KPI Monitoring</p>
+                </div>
+                <div class="competency-item">
+                    <h4>🛠️ Hands-On Skills</h4>
+                    <p>Prototype Development, Testing & Validation, Tool Selection, Material Selection</p>
+                </div>
+                <div class="competency-item">
+                    <h4>🔬 Quality Assurance</h4>
+                    <p>Dimensional Inspection, Process Capability Analysis, Compliance Testing, GD&T</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Skills Section -->
+    <section id="skills">
+        <div class="section-header fade-in">
+            <div class="section-label">Technical Arsenal</div>
+            <h2 class="section-title">Engineering Skills</h2>
+        </div>
+        <div class="tech-skills-grid">
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">📐</div>
+                <h3>CAD & Engineering Design</h3>
+                <ul class="skill-list">
+                    <li><strong>PTC Creo</strong> - 3D modeling, parametric design, assemblies</li>
+                    <li><strong>CATIA V5</strong> - Surface modeling, drafting, simulations</li>
+                    <li><strong>AutoCAD</strong> - 2D technical drawings, schematics</li>
+                    <li>Engineering drawings & GD&T</li>
+                    <li>Design for Manufacturing (DFM)</li>
+                </ul>
+            </div>
+
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">🔨</div>
+                <h3>Manufacturing & Fabrication</h3>
+                <ul class="skill-list">
+                    <li><strong>Welding</strong> - MIG, TIG, Arc welding techniques</li>
+                    <li><strong>Machining</strong> - Turning, milling, drilling operations</li>
+                    <li><strong>Sheet Metal</strong> - Bending, cutting, forming</li>
+                    <li>CNC programming basics</li>
+                    <li>Assembly & fixture design</li>
+                    <li>Tool selection & optimization</li>
+                </ul>
+            </div>
+
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">⚙️</div>
+                <h3>Production & Process Engineering</h3>
+                <ul class="skill-list">
+                    <li>Production planning & scheduling</li>
+                    <li>Work instruction development</li>
+                    <li>Process flow optimization</li>
+                    <li>Equipment maintenance & troubleshooting</li>
+                    <li>Time & motion studies</li>
+                    <li>Material handling systems</li>
+                </ul>
+            </div>
+
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">📊</div>
+                <h3>Quality & Process Control</h3>
+                <ul class="skill-list">
+                    <li><strong>Lean Six Sigma</strong> - Green Belt certified</li>
+                    <li>Statistical Process Control (SPC)</li>
+                    <li>Process capability analysis (Cp/Cpk)</li>
+                    <li>Root cause analysis (5 Why, Fishbone)</li>
+                    <li>Dimensional inspection & metrology</li>
+                    <li>FMEA & quality system compliance</li>
+                </ul>
+            </div>
+
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">💻</div>
+                <h3>Technical Software & Tools</h3>
+                <ul class="skill-list">
+                    <li>MS Excel (Advanced) - Data analysis, macros</li>
+                    <li>MS Project - Project planning & tracking</li>
+                    <li>SAP (SD Module, FIORI basics)</li>
+                    <li>SQL - Database queries</li>
+                    <li>MS Office Suite (Word, PowerPoint)</li>
+                </ul>
+            </div>
+
+            <div class="tech-skill-card fade-in">
+                <div class="skill-icon">🎯</div>
+                <h3>Project & Team Management</h3>
+                <ul class="skill-list">
+                    <li>Agile/SCRUM methodologies</li>
+                    <li>Waterfall project management</li>
+                    <li>Cross-functional team leadership</li>
+                    <li>Design Thinking workshops</li>
+                    <li>Resource planning & budgeting</li>
+                    <li>Stakeholder communication</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cert-badges fade-in" style="margin-top: 3rem; justify-content: center;">
+            <div class="cert-badge">🏆 Lean Six Sigma Green Belt</div>
+            <div class="cert-badge">🎓 M.Sc. Engineering Management</div>
+            <div class="cert-badge">🔧 B.E. Mechanical Engineering</div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header fade-in">
+            <div class="section-label">Professional Journey</div>
+            <h2 class="section-title">Work Experience</h2>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card fade-in">
+                <div class="experience-header">
+                    <div class="company-info">
+                        <h3>CIE Automotive</h3>
+                        <div class="job-title">Engineering Intern - Production & Quality</div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-duration">March 2021 - July 2021</div>
+                        <div class="job-location">Pune, India</div>
+                    </div>
+                </div>
+                <ul class="achievements">
+                    <li><strong>Optimized production planning schedules</strong>, reducing manufacturing lead times by 30% through detailed workflow analysis and resource allocation</li>
+                    <li><strong>Conducted process capability analysis and quality inspections</strong> on 50+ automotive components, improving manufacturing compliance by 15%</li>
+                    <li><strong>Performed preventive maintenance checks</strong> on production equipment, reducing unplanned downtime by 20% and improving overall equipment effectiveness (OEE)</li>
+                    <li><strong>Supported 3 cross-functional projects</strong> across maintenance, quality control, and production departments, ensuring seamless coordination</li>
+                    <li><strong>Identified workflow inefficiencies</strong> and recommended Lean manufacturing improvements, resulting in 10% reduction in production waste</li>
+                    <li>Gained hands-on experience in automotive component manufacturing, assembly line operations, and quality assurance protocols</li>
+                </ul>
+            </div>
+
+            <div class="experience-card fade-in">
+                <div class="experience-header">
+                    <div class="company-info">
+                        <h3>Love Berlin</h3>
+                        <div class="job-title">Operations Support - Process Optimization</div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-duration">June 2024 - Present</div>
+                        <div class="job-location">Berlin, Germany</div>
+                    </div>
+                </div>
+                <ul class="achievements">
+                    <li><strong>Applied Lean Six Sigma principles</strong> to inventory management and logistics workflows, reducing operational waste by 15%</li>
+                    <li><strong>Monitored process KPIs and equipment performance</strong>, achieving 95%+ uptime through proactive maintenance and quick issue resolution</li>
+                    <li><strong>Reduced unplanned downtime by 30%</strong> through systematic troubleshooting and preventive maintenance scheduling</li>
+                    <li><strong>Led cost reduction initiatives</strong> resulting in 10% savings through data-driven process improvements and supplier coordination</li>
+                    <li><strong>Developed and standardized 10+ operational SOPs</strong>, improving process compliance by 25% and reducing training time for new staff</li>
+                    <li>Managed technical and logistical coordination with suppliers and internal teams</li>
+                </ul>
+            </div>
+
+            <div class="experience-card fade-in">
+                <div class="experience-header">
+                    <div class="company-info">
+                        <h3>Byjus</h3>
+                        <div class="job-title">Business Development Associate</div>
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-duration">March 2022 - May 2022</div>
+                        <div class="job-location">Mangalore, India</div>
+                    </div>
+                </div>
+                <ul class="achievements">
+                    <li><strong>Streamlined delivery workflows</strong> and resolved bottlenecks, increasing client satisfaction by 20%</li>
+                    <li><strong>Implemented KPI tracking systems</strong> that improved performance visibility and decision-making by 25%</li>
+                    <li><strong>Coordinated cross-functional teams</strong> (sales, operations, client success), reducing response time by 20%</li>
+                    <li><strong>Generated 30+ qualified leads</strong> through targeted market analysis and strategic outreach</li>
+                    <li>Conducted market research and performance analysis to optimize resource allocation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header fade-in">
+            <div class="section-label">Engineering Portfolio</div>
+            <h2 class="section-title">Key Projects</h2>
+        </div>
+        <div class="projects-showcase">
+            <div class="project-card fade-in">
+                <div class="project-image">🏎️</div>
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">All-Terrain Vehicle (ATV) Development</h3>
+                        <div class="project-role">Team Lead & Design Engineer</div>
+                        <div class="project-duration">February 2020 - January 2021 | Karnataka, India</div>
+                    </div>
+                    <ul class="project-highlights">
+                        <li><strong>Led 8-member engineering team</strong> through complete design, fabrication, and testing phases using Agile sprint methodology</li>
+                        <li><strong>Designed chassis and suspension system</strong> using CATIA V5 and AutoCAD, optimizing for off-road performance and structural integrity</li>
+                        <li><strong>Fabricated vehicle components</strong> using welding (MIG/TIG), sheet metal forming, and machining operations</li>
+                        <li><strong>Conducted stress analysis and FEA</strong> to validate design safety factors and optimize material usage</li>
+                        <li><strong>Coordinated cross-functional deliverables</strong> ensuring technical accuracy, safety compliance, and on-time completion</li>
+                        <li><strong>Performed extensive testing and validation</strong> including performance trials, durability testing, and safety assessments</li>
+                        <li>Managed project budget, procurement, and supplier relationships for mechanical components</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-image">♻️</div>
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">Automated Waste Segregation Machine</h3>
+                        <div class="project-role">Team Lead & Mechanical Designer</div>
+                        <div class="project-duration">October 2020 - April 2021 | Karnataka, India</div>
+                    </div>
+                    <ul class="project-highlights">
+                        <li><strong>Led end-to-end project execution</strong> including planning, budgeting, design, and fabrication using Lean and Waterfall methodologies</li>
+                        <li><strong>Designed automated segregation mechanism</strong> using PTC Creo for 3D modeling and engineering drawings with GD&T specifications</li>
+                        <li><strong>Fabricated prototype system</strong> involving conveyor design, sensor integration, and pneumatic/hydraulic actuation systems</li>
+                        <li><strong>Applied CAD-based design principles</strong> for mechanical components including belt drives, sorting mechanisms, and collection bins</li>
+                        <li><strong>Developed manufacturing drawings and BOMs</strong> for all mechanical assemblies and subassemblies</li>
+                        <li><strong>Enhanced recycling efficiency by 40%</strong> through intelligent material detection and automated sorting</li>
+                        <li>Coordinated testing, troubleshooting, and iterative design improvements based on performance data</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-image">🔄</div>
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">Circular Economy Implementation</h3>
+                        <div class="project-role">Master's Thesis - Research & Analysis</div>
+                        <div class="project-duration">January 2024 - April 2024 | Berlin, Germany</div>
+                    </div>
+                    <ul class="project-highlights">
+                        <li><strong>Researched circular economy adoption strategies</strong> in manufacturing industries with focus on automotive and machinery sectors</li>
+                        <li><strong>Proposed sustainable resource optimization frameworks</strong> for reducing material waste and improving material recovery rates</li>
+                        <li><strong>Analyzed digital transformation opportunities</strong> including IoT sensors, predictive maintenance, and real-time monitoring for manufacturing efficiency</li>
+                        <li><strong>Developed waste minimization strategies</strong> aligned with Industry 4.0 principles and sustainable manufacturing practices</li>
+                        <li>Evaluated lifecycle assessment (LCA) methodologies for environmental impact reduction</li>
+                        <li>Conducted case studies on successful circular economy implementations in European manufacturing plants</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="section-header fade-in">
+            <div class="section-label">Academic Foundation</div>
+            <h2 class="section-title">Education</h2>
+        </div>
+        <div class="education-timeline">
+            <div class="education-item fade-in">
+                <h3 class="degree">Master of Science (M.Sc.)</h3>
+                <div class="field-of-study">Engineering Management</div>
+                <div class="institution">IU International University of Applied Sciences, Berlin, Germany</div>
+                <div class="education-duration">September 2022 - June 2024 | Grade: 2.5/5.0</div>
+                <p style="margin-top: 1rem; color: var(--text-medium); line-height: 1.6;">
+                    Advanced studies in project management, operations research, quality management systems, 
+                    digital transformation in manufacturing, supply chain optimization, and strategic engineering management.
+                </p>
+            </div>
+
+            <div class="education-item fade-in">
+                <h3 class="degree">Bachelor of Engineering (B.E.)</h3>
+                <div class="field-of-study">Mechanical Engineering</div>
+                <div class="institution">Alva's Institute of Engineering and Technology, Karnataka, India</div>
+                <div class="education-duration">August 2017 - July 2021 | Grade: 7.0/10.0</div>
+                <p style="margin-top: 1rem; color: var(--text-medium); line-height: 1.6;">
+                    Comprehensive foundation in mechanical engineering fundamentals including thermodynamics, fluid mechanics, 
+                    manufacturing processes, machine design, CAD/CAM, materials science, quality control, and industrial automation. 
+                    Led multiple hands-on engineering projects and participated in technical competitions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Drive Engineering Excellence</h2>
+            <p class="cta-subtitle">
+                Seeking opportunities in manufacturing, design engineering, or process optimization roles<br>
+                Available for full-time positions in Berlin and across Germany
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:sourabhsonu671@gmail.com" class="btn btn-primary">Contact Me</a>
+                <a href="https://linkedin.com/in/sourabh-r" target="_blank" class="btn btn-secondary">View LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Sourabh</strong> - Mechanical Engineer | Manufacturing & Design Specialist</p>
+        <p style="margin-top: 0.5rem;">📍 Berlin, Germany | 📧 <a href="mailto:sourabhsonu671@gmail.com">sourabhsonu671@gmail.com</a> | 📞 +49 176 3207 5649</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--concrete);">&copy; 2024 All rights reserved</p>
+    </footer>
+
+    <script>
+        // Scroll-triggered fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
